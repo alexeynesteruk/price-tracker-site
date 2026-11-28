@@ -63,6 +63,22 @@
       "store": "uniqlo",
       "suspect": false,
       "ts": "2026-11-28T03:28:00Z"
+    },
+    {
+      "currency": "USD",
+      "fx_date": "2026-11-27",
+      "fx_rate": 1.0,
+      "in_stock": true,
+      "kind": "live",
+      "landed_url": "https://www.uniqlo.com/us/en/products/E482556-000/00?colorDisplayCode=04&sizeDisplayCode=005",
+      "method": "llm",
+      "price_native": 14.9,
+      "price_usd": 14.9,
+      "promo": null,
+      "source_url": "https://www.uniqlo.com/us/en/products/E482556-000/00?colorDisplayCode=04&sizeDisplayCode=005",
+      "store": "uniqlo",
+      "suspect": false,
+      "ts": "2026-11-28T16:47:00Z"
     }
   ],
   "item": {
@@ -115,7 +131,7 @@
         "currency": "USD",
         "fails": 0,
         "key": "uniqlo",
-        "last_ok": "2026-11-28T03:28:00Z",
+        "last_ok": "2026-11-28T16:47:00Z",
         "name": "Uniqlo",
         "status": "ok",
         "url": "https://www.uniqlo.com/us/en/products/E482556-000/00?colorDisplayCode=04&sizeDisplayCode=005"
@@ -130,12 +146,15 @@
       "store": "uniqlo"
     },
     "confidence": "low",
-    "floor": null,
+    "floor": {
+      "date": "2026-11-26",
+      "price_usd": 14.9
+    },
     "good_sale": null,
     "lifecycle_note": null,
     "n_events": 0,
-    "reason": "Best now $14.90 at uniqlo. That is 0.0% below the historical average of $14.90 (12-month avg, uniqlo). No deal events on record; GOOD SALE is absent. Verdict WAIT (no rule matched), confidence low. Item too young for a recurring window.",
-    "rule": "no rule matched",
+    "reason": "Best now $14.90 at uniqlo. That is 0.0% below the historical average of $14.90 (12-month avg, uniqlo). No deal events on record; GOOD SALE is absent. FLOOR $14.90 on 2026-11-26. Verdict BUY (within 3% of the all-time FLOOR), confidence low. Item too young for a recurring window.",
+    "rule": "within 3% of the all-time FLOOR",
     "sources": {
       "baseline": "ok",
       "camel": "absent",
@@ -144,10 +163,10 @@
       "reddit": "absent",
       "slickdeals": "absent"
     },
-    "ts": "2026-11-28T03:28:30Z",
+    "ts": "2026-11-28T16:49:12Z",
     "typical": 14.9,
     "typical_label": "12-month avg, uniqlo",
-    "verdict": "WAIT",
+    "verdict": "BUY",
     "window": null,
     "window_note": "item too young for a recurring window"
   }
