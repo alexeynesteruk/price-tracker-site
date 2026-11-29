@@ -3664,6 +3664,38 @@
       "store": "walmart",
       "suspect": false,
       "ts": "2026-11-29T02:45:00Z"
+    },
+    {
+      "currency": "USD",
+      "fx_date": "2026-11-29",
+      "fx_rate": 1.0,
+      "in_stock": true,
+      "kind": "live",
+      "landed_url": "https://www.amazon.com/dp/B00092893O?th=1",
+      "method": "llm",
+      "price_native": 39.75,
+      "price_usd": 39.75,
+      "promo": null,
+      "source_url": "https://www.amazon.com/dp/B00092893O",
+      "store": "amazon",
+      "suspect": false,
+      "ts": "2026-11-29T17:45:00Z"
+    },
+    {
+      "currency": "USD",
+      "fx_date": "2026-11-29",
+      "fx_rate": 1.0,
+      "in_stock": true,
+      "kind": "live",
+      "landed_url": "https://www.walmart.com/ip/Chevron-67740-Techron-Concentrate-Plus-Fuel-System-Cleaner-12-oz/169162690",
+      "method": "dom",
+      "price_native": 16.18,
+      "price_usd": 16.18,
+      "promo": null,
+      "source_url": "https://www.walmart.com/ip/Chevron-67740-Techron-Concentrate-Plus-Fuel-System-Cleaner-12-oz/169162690",
+      "store": "walmart",
+      "suspect": false,
+      "ts": "2026-11-29T17:45:00Z"
     }
   ],
   "item": {
@@ -3717,7 +3749,7 @@
         "currency": "USD",
         "fails": 0,
         "key": "amazon",
-        "last_ok": "2026-11-29T02:45:00Z",
+        "last_ok": "2026-11-29T17:45:00Z",
         "name": "Amazon",
         "status": "ok",
         "url": "https://www.amazon.com/dp/B00092893O"
@@ -3728,7 +3760,7 @@
         "currency": "USD",
         "fails": 0,
         "key": "walmart",
-        "last_ok": "2026-11-29T02:45:00Z",
+        "last_ok": "2026-11-29T17:45:00Z",
         "name": "Walmart",
         "status": "ok",
         "url": "https://www.walmart.com/ip/Chevron-67740-Techron-Concentrate-Plus-Fuel-System-Cleaner-12-oz/169162690"
@@ -3804,7 +3836,7 @@
       "reddit": "failed",
       "slickdeals": "ok"
     },
-    "ts": "2026-11-29T02:46:48Z",
+    "ts": "2026-11-29T18:01:37Z",
     "typical": 15.84,
     "typical_label": "12-month avg, walmart",
     "verdict": "WAIT",
