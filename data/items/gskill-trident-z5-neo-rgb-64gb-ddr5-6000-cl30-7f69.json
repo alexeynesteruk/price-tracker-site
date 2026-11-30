@@ -2154,6 +2154,22 @@
       "store": "amazon",
       "suspect": false,
       "ts": "2026-11-29T17:45:00Z"
+    },
+    {
+      "currency": "USD",
+      "fx_date": "2026-11-30",
+      "fx_rate": 1.0,
+      "in_stock": true,
+      "kind": "live",
+      "landed_url": "https://www.amazon.com/dp/B0BJNTLJ5X",
+      "method": "llm",
+      "price_native": 1279.99,
+      "price_usd": 1279.99,
+      "promo": null,
+      "source_url": "https://www.amazon.com/dp/B0BJNTLJ5X",
+      "store": "amazon",
+      "suspect": false,
+      "ts": "2026-11-30T17:15:00Z"
     }
   ],
   "item": {
@@ -2185,11 +2201,11 @@
         "active": true,
         "condition": "new",
         "currency": "USD",
-        "fails": 1,
+        "fails": 0,
         "key": "amazon",
-        "last_ok": "2026-11-29T17:45:00Z",
+        "last_ok": "2026-11-30T17:15:00Z",
         "name": "Amazon",
-        "status": "blocked",
+        "status": "ok",
         "url": "https://www.amazon.com/dp/B0BJNTLJ5X"
       }
     ],
@@ -2210,15 +2226,15 @@
     "good_sale": 182.27,
     "lifecycle_note": null,
     "n_events": 5,
-    "reason": "Best now $1279.99 at amazon. That is 7.1% above the historical average of $1195.19 (12-month avg, amazon); this is not any kind of discount. GOOD SALE (p25 of 5 deal events) is $182.27. FLOOR $199.00 on 2023-04-13. Verdict WAIT (no rule matched), confidence medium. Recurring window: month 10, expect $182.27-$1149.99.",
+    "reason": "Best now $1279.99 at amazon. That is 7.0% above the historical average of $1195.86 (12-month avg, amazon); this is not any kind of discount. GOOD SALE (p25 of 5 deal events) is $182.27. FLOOR $199.00 on 2023-04-13. Verdict WAIT (no rule matched), confidence medium. Recurring window: month 10, expect $182.27-$1149.99.",
     "rule": "no rule matched",
     "sources": {
       "baseline": "ok",
       "good_sale": "ok",
       "vault": "ok"
     },
-    "ts": "2026-11-30T02:52:20Z",
-    "typical": 1195.19,
+    "ts": "2026-11-30T17:14:07Z",
+    "typical": 1195.86,
     "typical_label": "12-month avg, amazon",
     "verdict": "WAIT",
     "window": {

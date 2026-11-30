@@ -2017,6 +2017,22 @@
       "store": "amazon",
       "suspect": false,
       "ts": "2026-11-29T17:45:00Z"
+    },
+    {
+      "currency": "USD",
+      "fx_date": "2026-11-30",
+      "fx_rate": null,
+      "in_stock": false,
+      "kind": "live",
+      "landed_url": "https://www.amazon.com/dp/B0DXL7GSYC?th=1",
+      "method": "llm",
+      "price_native": null,
+      "price_usd": null,
+      "promo": null,
+      "source_url": "https://www.amazon.com/dp/B0DXL7GSYC",
+      "store": "amazon",
+      "suspect": false,
+      "ts": "2026-11-30T17:15:00Z"
     }
   ],
   "item": {
@@ -2048,11 +2064,11 @@
         "active": true,
         "condition": "new",
         "currency": "USD",
-        "fails": 1,
+        "fails": 0,
         "key": "amazon",
-        "last_ok": "2026-11-29T17:45:00Z",
+        "last_ok": "2026-11-30T17:15:00Z",
         "name": "Amazon",
-        "status": "blocked",
+        "status": "ok",
         "url": "https://www.amazon.com/dp/B0DXL7GSYC"
       },
       {
@@ -2094,10 +2110,7 @@
     "vault_note": "geforce-rtx-5070-ti"
   },
   "verdict": {
-    "best_now": {
-      "price_usd": 1465.0,
-      "store": "amazon"
-    },
+    "best_now": null,
     "confidence": "high",
     "floor": {
       "date": "2025-08-18",
@@ -2106,14 +2119,14 @@
     "good_sale": 828.0,
     "lifecycle_note": null,
     "n_events": 12,
-    "reason": "Best now $1465.00 at amazon. That is 10.8% above the historical average of $1322.35 (12-month avg, amazon); this is not any kind of discount. GOOD SALE (p25 of 12 deal events) is $828.00. FLOOR $749.99 on 2025-08-18. Verdict WAIT (no rule matched), confidence high. Item too young for a recurring window.",
-    "rule": "no rule matched",
+    "reason": "No store returned a live in-stock price in the last 36 hours, so no verdict beyond WAIT is possible.",
+    "rule": "no live price in the last 36 hours",
     "sources": {
       "baseline": "ok",
       "good_sale": "ok",
       "vault": "ok"
     },
-    "ts": "2026-11-30T02:52:20Z",
+    "ts": "2026-11-30T17:14:07Z",
     "typical": 1322.35,
     "typical_label": "12-month avg, amazon",
     "verdict": "WAIT",
