@@ -2447,11 +2447,11 @@
         "active": true,
         "condition": "new",
         "currency": "USD",
-        "fails": 0,
+        "fails": 1,
         "key": "amazon",
         "last_ok": "2026-11-29T17:45:00Z",
         "name": "Amazon",
-        "status": "ok",
+        "status": "blocked",
         "url": "https://www.amazon.com/dp/B09HM94VDS"
       },
       {
@@ -2516,7 +2516,7 @@
       "slickdeals": "ok",
       "vault": "ok"
     },
-    "ts": "2026-11-29T18:01:37Z",
+    "ts": "2026-11-30T02:52:20Z",
     "typical": 117.27,
     "typical_label": "12-month avg, amazon",
     "verdict": "WAIT",
