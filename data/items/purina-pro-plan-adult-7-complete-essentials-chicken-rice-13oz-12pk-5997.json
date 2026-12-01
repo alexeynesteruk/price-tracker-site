@@ -4895,6 +4895,22 @@
       "store": "walmart",
       "suspect": false,
       "ts": "2026-12-01T02:11:00Z"
+    },
+    {
+      "currency": "USD",
+      "fx_date": "2026-11-30",
+      "fx_rate": 1.0,
+      "in_stock": true,
+      "kind": "live",
+      "landed_url": "https://www.amazon.com/dp/B08XN4WHH3?th=1",
+      "method": "llm",
+      "price_native": 37.68,
+      "price_usd": 37.68,
+      "promo": null,
+      "source_url": "https://www.amazon.com/dp/B08XN4WHH3",
+      "store": "amazon",
+      "suspect": false,
+      "ts": "2026-12-01T02:16:00Z"
     }
   ],
   "item": {
@@ -4980,7 +4996,7 @@
   "verdict": {
     "best_now": {
       "price_usd": 37.68,
-      "store": "chewy"
+      "store": "amazon"
     },
     "confidence": "low",
     "floor": {
@@ -4990,7 +5006,7 @@
     "good_sale": null,
     "lifecycle_note": null,
     "n_events": 0,
-    "reason": "Best now $37.68 at chewy. That is 1.2% above the historical average of $37.24 (12-month avg, camel:amazon); this is not any kind of discount. No deal events on record; GOOD SALE is absent. FLOOR $29.99 on 2026-01-05. Verdict WAIT (no rule matched), confidence low. Item too young for a recurring window.",
+    "reason": "Best now $37.68 at amazon. That is 1.2% above the historical average of $37.24 (12-month avg, camel:amazon); this is not any kind of discount. No deal events on record; GOOD SALE is absent. FLOOR $29.99 on 2026-01-05. Verdict WAIT (no rule matched), confidence low. Item too young for a recurring window.",
     "rule": "no rule matched",
     "sources": {
       "baseline": "ok",
@@ -5001,7 +5017,7 @@
       "reddit": "absent",
       "slickdeals": "absent"
     },
-    "ts": "2026-12-01T02:12:42Z",
+    "ts": "2026-12-01T02:14:10Z",
     "typical": 37.24,
     "typical_label": "12-month avg, camel:amazon",
     "verdict": "WAIT",
