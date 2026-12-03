@@ -2445,6 +2445,22 @@
       "store": "amazon",
       "suspect": false,
       "ts": "2026-12-01T18:20:00Z"
+    },
+    {
+      "currency": "USD",
+      "fx_date": "2026-12-02",
+      "fx_rate": 1,
+      "in_stock": true,
+      "kind": "live",
+      "landed_url": "https://www.amazon.com/dp/B0B11LJ69K",
+      "method": "llm",
+      "price_native": 109.99,
+      "price_usd": 109.99,
+      "promo": null,
+      "source_url": "https://www.amazon.com/dp/B09HM94VDS",
+      "store": "amazon",
+      "suspect": false,
+      "ts": "2026-12-03T02:50:00Z"
     }
   ],
   "item": {
@@ -2497,7 +2513,7 @@
         "currency": "USD",
         "fails": 0,
         "key": "amazon",
-        "last_ok": "2026-12-01T18:20:00Z",
+        "last_ok": "2026-12-03T02:50:00Z",
         "name": "Amazon",
         "status": "ok",
         "url": "https://www.amazon.com/dp/B09HM94VDS"
@@ -2542,7 +2558,7 @@
   },
   "verdict": {
     "best_now": {
-      "price_usd": 99.89,
+      "price_usd": 109.99,
       "store": "amazon"
     },
     "confidence": "low",
@@ -2553,7 +2569,7 @@
     "good_sale": 76.0,
     "lifecycle_note": "Successor shipped 2025-10-01: a drop is markdown, not a sale; TYPICAL overstates value.",
     "n_events": 15,
-    "reason": "Best now $99.89 at amazon. That is 13.7% below the historical average of $115.74 (12-month avg, amazon). GOOD SALE (p25 of 15 deal events) is $76.00. FLOOR $76.99 on 2024-01-31. Verdict WAIT (no rule matched), confidence low. Recurring window: month 2, expect $70.00-$80.00. Successor shipped 2025-10-01: a drop is markdown, not a sale; TYPICAL overstates value.",
+    "reason": "Best now $109.99 at amazon. That is 4.8% below the historical average of $115.57 (12-month avg, amazon). GOOD SALE (p25 of 15 deal events) is $76.00. FLOOR $76.99 on 2024-01-31. Verdict WAIT (no rule matched), confidence low. Recurring window: month 2, expect $70.00-$80.00. Successor shipped 2025-10-01: a drop is markdown, not a sale; TYPICAL overstates value.",
     "rule": "no rule matched",
     "sources": {
       "baseline": "ok",
@@ -2564,8 +2580,8 @@
       "slickdeals": "ok",
       "vault": "ok"
     },
-    "ts": "2026-12-01T18:21:30Z",
-    "typical": 115.74,
+    "ts": "2026-12-03T02:50:34Z",
+    "typical": 115.57,
     "typical_label": "12-month avg, amazon",
     "verdict": "WAIT",
     "window": {

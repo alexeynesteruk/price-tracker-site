@@ -2049,6 +2049,22 @@
       "store": "amazon",
       "suspect": false,
       "ts": "2026-12-01T18:20:00Z"
+    },
+    {
+      "currency": "USD",
+      "fx_date": "2026-12-02",
+      "fx_rate": null,
+      "in_stock": false,
+      "kind": "live",
+      "landed_url": "https://www.amazon.com/dp/B0DXL7GSYC?th=1",
+      "method": "llm",
+      "price_native": null,
+      "price_usd": null,
+      "promo": null,
+      "source_url": "https://www.amazon.com/dp/B0DXL7GSYC",
+      "store": "amazon",
+      "suspect": false,
+      "ts": "2026-12-03T02:50:00Z"
     }
   ],
   "item": {
@@ -2082,7 +2098,7 @@
         "currency": "USD",
         "fails": 0,
         "key": "amazon",
-        "last_ok": "2026-12-01T18:20:00Z",
+        "last_ok": "2026-12-03T02:50:00Z",
         "name": "Amazon",
         "status": "ok",
         "url": "https://www.amazon.com/dp/B0DXL7GSYC"
@@ -2142,7 +2158,7 @@
       "good_sale": "ok",
       "vault": "ok"
     },
-    "ts": "2026-12-01T18:21:30Z",
+    "ts": "2026-12-03T02:50:34Z",
     "typical": 1322.35,
     "typical_label": "12-month avg, amazon",
     "verdict": "WAIT",
