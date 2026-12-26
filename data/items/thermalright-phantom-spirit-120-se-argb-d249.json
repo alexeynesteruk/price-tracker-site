@@ -6,13 +6,11 @@
       "fx_rate": 1.0,
       "in_stock": true,
       "kind": "seed",
-      "landed_url": "vault://price-watch/thermalright-phantom-spirit-120-se-argb.md",
       "method": "import",
       "price_native": 32.31,
       "price_usd": 32.31,
       "promo": null,
       "series": "baseline",
-      "source_url": "vault://price-watch/thermalright-phantom-spirit-120-se-argb.md",
       "store": "amazon",
       "suspect": false,
       "ts": "2026-08-14T00:00:00Z"
@@ -23,13 +21,11 @@
       "fx_rate": 1.0,
       "in_stock": true,
       "kind": "seed",
-      "landed_url": "vault://price-watch/thermalright-phantom-spirit-120-se-argb.md",
       "method": "import",
       "price_native": 32.31,
       "price_usd": 32.31,
       "promo": null,
       "series": "baseline",
-      "source_url": "vault://price-watch/thermalright-phantom-spirit-120-se-argb.md",
       "store": "amazon",
       "suspect": false,
       "ts": "2026-08-16T00:00:00Z"
@@ -47,11 +43,6 @@
       "upc": null
     },
     "issue": 0,
-    "lifecycle": {
-      "notes": "imported from vault note thermalright-phantom-spirit-120-se-argb.md (status: bought); Amazon order 114-7410120-0690650 on 2026-08-14 for $32.31 was returned; refund completed 2026-08-30 (Amex). Cleared bought 2026-09-17 — not owned. Paused pending whether to rebuy.",
-      "successor_announced": null,
-      "successor_shipped": null
-    },
     "needs_stores": false,
     "owner": "alexeynesteruk",
     "reviews": null,
@@ -61,8 +52,7 @@
     "state": "paused",
     "stores": [],
     "target_price": 32.0,
-    "title": "Thermalright Phantom Spirit 120 SE ARGB",
-    "vault_note": "thermalright-phantom-spirit-120-se-argb"
+    "title": "Thermalright Phantom Spirit 120 SE ARGB"
   },
   "verdict": {
     "best_now": null,

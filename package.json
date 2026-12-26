@@ -1,0 +1,19 @@
+{
+  "name": "price-tracker-site",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test",
+    "vendor": "node scripts/vendor.js",
+    "check": "node scripts/vendor.js --check && npm test"
+  },
+  "engines": {
+    "node": "^22.22.2 || ^24.15.0 || >=26.0.0"
+  },
+  "dependencies": {
+    "chart.js": "4.6.4"
+  },
+  "devDependencies": {
+    "jsdom": "31.3.0"
+  }
+}

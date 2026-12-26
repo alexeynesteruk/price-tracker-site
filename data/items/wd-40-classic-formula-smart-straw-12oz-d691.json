@@ -67,11 +67,6 @@
       "upc": "079567490050"
     },
     "issue": 12,
-    "lifecycle": {
-      "notes": "Pin model/MPN 49005 / UPC 079567490050 / Home Depot Internet #204777420 — Classic Formula Multi-Use Smart Straw 12 oz SINGLE can ONLY. Not 11 oz 490040, not Specialist line, not multipacks (Amazon B071SBZBZJ is 3-pack). Replaces paused watch wd-40-multi-use-smart-straw-11oz-ba63 (#9). Ship-to St Augustine FL 32095. HD page ERR_TUNNEL_CONNECTION_FAILED at discovery (Akamai/tunnel); Alexey reported ~$7.50 in-store/page but no HD price logged without on-page read. Dropped Target (no match), Ace/NAPA (Cloudflare), Oreilly (tunnel). Walmart manufactureNumber field showed 490057 but UPC 079567490050 and title confirm 12 oz Multi-Use single.",
-      "successor_announced": null,
-      "successor_shipped": null
-    },
     "owner": "alexeynesteruk",
     "reviews": {
       "cons": [

@@ -6,13 +6,11 @@
       "fx_rate": 1.0,
       "in_stock": true,
       "kind": "seed",
-      "landed_url": "vault://price-watch/newegg-combo-4881496.md",
       "method": "import",
       "price_native": 498.99,
       "price_usd": 498.99,
       "promo": "sale",
       "series": "event",
-      "source_url": "vault://price-watch/newegg-combo-4881496.md",
       "store": "9900x",
       "suspect": false,
       "ts": "2026-07-15T00:00:00Z"
@@ -23,13 +21,11 @@
       "fx_rate": 1.0,
       "in_stock": true,
       "kind": "seed",
-      "landed_url": "vault://price-watch/newegg-combo-4881496.md",
       "method": "import",
       "price_native": 718.99,
       "price_usd": 718.99,
       "promo": "sale",
       "series": "event",
-      "source_url": "vault://price-watch/newegg-combo-4881496.md",
       "store": "9900x",
       "suspect": false,
       "ts": "2026-07-15T00:00:00Z"
@@ -40,13 +36,11 @@
       "fx_rate": 1.0,
       "in_stock": true,
       "kind": "seed",
-      "landed_url": "vault://price-watch/newegg-combo-4881496.md",
       "method": "import",
       "price_native": 658.99,
       "price_usd": 658.99,
       "promo": null,
       "series": "baseline",
-      "source_url": "vault://price-watch/newegg-combo-4881496.md",
       "store": "newegg",
       "suspect": false,
       "ts": "2026-08-09T00:00:00Z"
@@ -64,11 +58,6 @@
       "upc": null
     },
     "issue": 0,
-    "lifecycle": {
-      "notes": "imported from vault note newegg-combo-4881496.md (status: closed)",
-      "successor_announced": null,
-      "successor_shipped": null
-    },
     "needs_stores": false,
     "owner": "alexeynesteruk",
     "reviews": null,
@@ -78,8 +67,7 @@
     "state": "paused",
     "stores": [],
     "target_price": null,
-    "title": "Newegg Combo 4881496",
-    "vault_note": "newegg-combo-4881496"
+    "title": "Newegg Combo 4881496"
   },
   "verdict": {
     "best_now": null,

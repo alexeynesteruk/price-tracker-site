@@ -11629,11 +11629,6 @@
       "upc": null
     },
     "issue": 8,
-    "lifecycle": {
-      "notes": "Pin Waveshare SKU/MPN 29790 = 10.85inch e-Paper HAT+ Black/White 1360×480 WITH driver HAT. NOT raw panel-only; NOT 10.85inch e-Paper HAT+ (G) four-color (Waveshare recommends G as alternative while 29790 is Out of Stock on brand store). Dropped Amazon B0FFS73JY5: title says Black/White but feature bullets claim four-color (RYBW) — variant-ambiguous; also Currently unavailable. Dropped Amazon B0F5HTGBSP: explicit HAT+ (G). No DigiKey/Adafruit/Pimoroni/Best Buy/Walmart/Target exact listings found. G alternative listed on Waveshare ~$78.99–$88.99 (separate SKU, not tracked).",
-      "successor_announced": null,
-      "successor_shipped": null
-    },
     "owner": "alexeynesteruk",
     "reviews": {
       "cons": [

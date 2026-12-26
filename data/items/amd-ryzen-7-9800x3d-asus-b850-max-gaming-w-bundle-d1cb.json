@@ -6,13 +6,11 @@
       "fx_rate": 1.0,
       "in_stock": true,
       "kind": "seed",
-      "landed_url": "vault://price-watch/amd-ryzen-7-9800x3d-asus-b850-max-gaming-w-bundle.md",
       "method": "import",
       "price_native": 498.99,
       "price_usd": 498.99,
       "promo": "sale",
       "series": "event",
-      "source_url": "vault://price-watch/amd-ryzen-7-9800x3d-asus-b850-max-gaming-w-bundle.md",
       "store": "50",
       "suspect": false,
       "ts": "2026-08-10T00:00:00Z"
@@ -23,13 +21,11 @@
       "fx_rate": 1.0,
       "in_stock": true,
       "kind": "seed",
-      "landed_url": "vault://price-watch/amd-ryzen-7-9800x3d-asus-b850-max-gaming-w-bundle.md",
       "method": "import",
       "price_native": 498.99,
       "price_usd": 498.99,
       "promo": null,
       "series": "baseline",
-      "source_url": "vault://price-watch/amd-ryzen-7-9800x3d-asus-b850-max-gaming-w-bundle.md",
       "store": "newegg",
       "suspect": false,
       "ts": "2026-08-16T00:00:00Z"
@@ -40,13 +36,11 @@
       "fx_rate": 1.0,
       "in_stock": true,
       "kind": "seed",
-      "landed_url": "vault://price-watch/amd-ryzen-7-9800x3d-asus-b850-max-gaming-w-bundle.md",
       "method": "import",
       "price_native": 488.99,
       "price_usd": 488.99,
       "promo": null,
       "series": "baseline",
-      "source_url": "vault://price-watch/amd-ryzen-7-9800x3d-asus-b850-max-gaming-w-bundle.md",
       "store": "newegg",
       "suspect": false,
       "ts": "2026-08-16T00:00:00Z"
@@ -57,13 +51,11 @@
       "fx_rate": 1.0,
       "in_stock": true,
       "kind": "seed",
-      "landed_url": "vault://price-watch/amd-ryzen-7-9800x3d-asus-b850-max-gaming-w-bundle.md",
       "method": "import",
       "price_native": 488.99,
       "price_usd": 488.99,
       "promo": "sale",
       "series": "event",
-      "source_url": "vault://price-watch/amd-ryzen-7-9800x3d-asus-b850-max-gaming-w-bundle.md",
       "store": "combo",
       "suspect": false,
       "ts": "2026-08-16T00:00:00Z"
@@ -87,11 +79,6 @@
       "upc": null
     },
     "issue": 0,
-    "lifecycle": {
-      "notes": "imported from vault note amd-ryzen-7-9800x3d-asus-b850-max-gaming-w-bundle.md (status: bought)",
-      "successor_announced": null,
-      "successor_shipped": null
-    },
     "needs_stores": false,
     "owner": "alexeynesteruk",
     "reviews": null,
@@ -101,8 +88,7 @@
     "state": "bought",
     "stores": [],
     "target_price": null,
-    "title": "AMD Ryzen 7 9800X3D + ASUS B850 MAX GAMING WIFI W + Cooler Master Elite Liquid 240",
-    "vault_note": "amd-ryzen-7-9800x3d-asus-b850-max-gaming-w-bundle"
+    "title": "AMD Ryzen 7 9800X3D + ASUS B850 MAX GAMING WIFI W + Cooler Master Elite Liquid 240"
   },
   "verdict": {
     "best_now": null,

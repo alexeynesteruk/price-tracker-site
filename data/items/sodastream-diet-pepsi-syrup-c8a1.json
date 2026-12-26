@@ -6,13 +6,11 @@
       "fx_rate": 1.0,
       "in_stock": true,
       "kind": "seed",
-      "landed_url": "vault://price-watch/sodastream-diet-pepsi-syrup.md",
       "method": "import",
       "price_native": 28.99,
       "price_usd": 28.99,
       "promo": null,
       "series": "baseline",
-      "source_url": "vault://price-watch/sodastream-diet-pepsi-syrup.md",
       "store": "camel:amazon",
       "suspect": false,
       "ts": "2026-03-04T00:00:00Z"
@@ -23,13 +21,11 @@
       "fx_rate": 1.0,
       "in_stock": true,
       "kind": "seed",
-      "landed_url": "vault://price-watch/sodastream-diet-pepsi-syrup.md",
       "method": "import",
       "price_native": 20.39,
       "price_usd": 20.39,
       "promo": null,
       "series": "baseline",
-      "source_url": "vault://price-watch/sodastream-diet-pepsi-syrup.md",
       "store": "camel:amazon",
       "suspect": false,
       "ts": "2026-06-24T00:00:00Z"
@@ -40,13 +36,11 @@
       "fx_rate": 1.0,
       "in_stock": true,
       "kind": "seed",
-      "landed_url": "vault://price-watch/sodastream-diet-pepsi-syrup.md",
       "method": "import",
       "price_native": 20.49,
       "price_usd": 20.49,
       "promo": null,
       "series": "baseline",
-      "source_url": "vault://price-watch/sodastream-diet-pepsi-syrup.md",
       "store": "camel:amazon",
       "suspect": false,
       "ts": "2026-08-12T00:00:00Z"
@@ -57,13 +51,11 @@
       "fx_rate": 1.0,
       "in_stock": true,
       "kind": "seed",
-      "landed_url": "vault://price-watch/sodastream-diet-pepsi-syrup.md",
       "method": "import",
       "price_native": 20.49,
       "price_usd": 20.49,
       "promo": null,
       "series": "baseline",
-      "source_url": "vault://price-watch/sodastream-diet-pepsi-syrup.md",
       "store": "amazon",
       "suspect": false,
       "ts": "2026-08-16T00:00:00Z"
@@ -8417,11 +8409,6 @@
       "upc": "810128431736"
     },
     "issue": 0,
-    "lifecycle": {
-      "notes": "imported from vault note sodastream-diet-pepsi-syrup.md (status: bought); marked bought in the vault but no purchase price was recoverable - open a Bought issue to record it; 2026-09-18 resume #2: filled stores (amazon, sodastream, target, walmart); Best Buy Diet Pepsi 4pk SKU 6596898 no longer available new — skipped; Home Depot 403 — skipped.",
-      "successor_announced": null,
-      "successor_shipped": null
-    },
     "needs_stores": false,
     "owner": "alexeynesteruk",
     "reviews": null,
@@ -8476,8 +8463,7 @@
       }
     ],
     "target_price": 20.39,
-    "title": "SodaStream Diet Pepsi Drink Mix, 4 Pack Cola Syrup",
-    "vault_note": "sodastream-diet-pepsi-syrup"
+    "title": "SodaStream Diet Pepsi Drink Mix, 4 Pack Cola Syrup"
   },
   "verdict": {
     "best_now": {

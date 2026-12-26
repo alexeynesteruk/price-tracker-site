@@ -6,13 +6,11 @@
       "fx_rate": 1.0,
       "in_stock": true,
       "kind": "seed",
-      "landed_url": "vault://price-watch/sodastream-pepsi-zero-syrup.md",
       "method": "import",
       "price_native": 17.49,
       "price_usd": 17.49,
       "promo": null,
       "series": "baseline",
-      "source_url": "vault://price-watch/sodastream-pepsi-zero-syrup.md",
       "store": "bestbuy",
       "suspect": false,
       "ts": "2026-01-02T00:00:00Z"
@@ -23,13 +21,11 @@
       "fx_rate": 1.0,
       "in_stock": true,
       "kind": "seed",
-      "landed_url": "vault://price-watch/sodastream-pepsi-zero-syrup.md",
       "method": "import",
       "price_native": 32.0,
       "price_usd": 32.0,
       "promo": null,
       "series": "baseline",
-      "source_url": "vault://price-watch/sodastream-pepsi-zero-syrup.md",
       "store": "camel:amazon",
       "suspect": false,
       "ts": "2026-02-25T00:00:00Z"
@@ -40,13 +36,11 @@
       "fx_rate": 1.0,
       "in_stock": true,
       "kind": "seed",
-      "landed_url": "vault://price-watch/sodastream-pepsi-zero-syrup.md",
       "method": "import",
       "price_native": 17.39,
       "price_usd": 17.39,
       "promo": null,
       "series": "baseline",
-      "source_url": "vault://price-watch/sodastream-pepsi-zero-syrup.md",
       "store": "camel:amazon",
       "suspect": false,
       "ts": "2026-03-26T00:00:00Z"
@@ -57,13 +51,11 @@
       "fx_rate": 1.0,
       "in_stock": true,
       "kind": "seed",
-      "landed_url": "vault://price-watch/sodastream-pepsi-zero-syrup.md",
       "method": "import",
       "price_native": 25.96,
       "price_usd": 25.96,
       "promo": null,
       "series": "baseline",
-      "source_url": "vault://price-watch/sodastream-pepsi-zero-syrup.md",
       "store": "camel:amazon",
       "suspect": false,
       "ts": "2026-08-05T00:00:00Z"
@@ -8545,11 +8537,6 @@
       "upc": "810128431743"
     },
     "issue": 0,
-    "lifecycle": {
-      "notes": "imported from vault note sodastream-pepsi-zero-syrup.md (status: bought); marked bought in the vault but no purchase price was recoverable - open a Bought issue to record it; 2026-09-18 resume #3: filled stores (amazon, sodastream, bestbuy, target, walmart); Target/Walmart/Best Buy blocked on live read this run.",
-      "successor_announced": null,
-      "successor_shipped": null
-    },
     "needs_stores": false,
     "owner": "alexeynesteruk",
     "reviews": null,
@@ -8615,8 +8602,7 @@
       }
     ],
     "target_price": 17.39,
-    "title": "SodaStream Pepsi Zero Sugar Drink Mix, 4 Pack Cola Syrup",
-    "vault_note": "sodastream-pepsi-zero-syrup"
+    "title": "SodaStream Pepsi Zero Sugar Drink Mix, 4 Pack Cola Syrup"
   },
   "verdict": {
     "best_now": {

@@ -1,19 +1,32 @@
 <!doctype html>
 <html lang="en">
 <head>
-<meta charset="utf-8">
-<meta name="viewport" content="width=device-width, initial-scale=1">
-<title>Price Tracker</title>
-<link rel="stylesheet" href="style.css">
-<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.4/dist/chart.umd.min.js"></script>
-<script src="https://cdn.jsdelivr.net/npm/chartjs-adapter-date-fns@3.0.0/dist/chartjs-adapter-date-fns.bundle.min.js"></script>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; object-src 'none'; base-uri 'none'; form-action 'none'">
+  <meta name="referrer" content="no-referrer">
+  <title>Price Tracker</title>
+  <link rel="stylesheet" href="style.css">
+  <script type="module" src="app.js"></script>
 </head>
 <body>
-<header>
-  <a href="#/" class="brand">Price Tracker</a>
-  <span id="generated" class="muted"></span>
-</header>
-<main id="app"><p class="muted">Loading.</p></main>
-<script src="app.js"></script>
+  <header>
+    <div class="wrap">
+      <a href="#/" class="brand">
+        <svg width="32" height="32" viewBox="0 0 32 32" aria-hidden="true">
+          <rect width="32" height="32" rx="9" fill="currentColor"/>
+          <path d="M6 11l7 7 5-5 8 8m-7 0h7v-7" fill="none" stroke="white" stroke-width="2.5" stroke-linejoin="round" stroke-linecap="round"/>
+        </svg>
+        Price Tracker
+      </a>
+      <span id="generated" class="muted"></span>
+      <a class="btn primary" href="https://github.com/alexeynesteruk/price-tracker-data/issues/new?template=track.yml"
+         target="_blank" rel="noopener noreferrer">+ Track item</a>
+    </div>
+  </header>
+  <main id="app" class="wrap" tabindex="-1">
+    <noscript>Enable JavaScript to view the price tracker.</noscript>
+    <p role="status">Loading prices…</p>
+  </main>
 </body>
 </html>

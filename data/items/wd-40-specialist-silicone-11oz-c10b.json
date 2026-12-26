@@ -83,11 +83,6 @@
       "upc": "079567300014"
     },
     "issue": 10,
-    "lifecycle": {
-      "notes": "Pin ASIN B07ZBKH79N / MPN 300012 / UPC 079567300014 — Specialist Silicone Lubricant Smart Straw 11 oz SINGLE can ONLY. NOT Dry PTFE, NOT White Lithium, NOT Specialist Spray and Stay Gel, NOT Penetrant. Alt ASINs mentioned for same silicone family: B081PFZFTR / B07ZBJXQ8X (not pinned). Amazon AOD: No featured offers available; NEW marketplace from ~$15.29. Home Depot model 300012 listing URL pinned but page Cloudflare/Akamai blocked at discovery (fails=1). O'Reilly part 30001 URL pinned but Access Denied at discovery (fails=1). Ship-to St Augustine FL 32095. NEW genuine only.",
-      "successor_announced": null,
-      "successor_shipped": null
-    },
     "owner": "alexeynesteruk",
     "reviews": {
       "cons": [

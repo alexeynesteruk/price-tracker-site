@@ -205,11 +205,6 @@
       "upc": null
     },
     "issue": 21,
-    "lifecycle": {
-      "notes": "Pin exact variant colorDisplayCode=04 (GRAY), sizeDisplayCode=005 (MEN L), product group E482556-000, SKU/MPN E482556-04-005-000 (482556-04-005-000), Uniqlo Product ID 490779. Not Heather Printed, Print, Mesh, or regular (sewn) AIRism Boxer Briefs. 2026-11-26: Alexey reported recently seeing this item for $10 each (now about $14.90). Recorded as target_price 10. Not written as a history row: no on-page or aggregator evidence was found for that $10 (Slickdeals exact search had no match; r/deals search had no posts; Google Shopping/sale search showed the current $14.90 Uniqlo price only). Dropped at discovery: Amazon (UNIQLO 'AIRism Boxer Briefs' marketplace/import listings at $25–$33, not Ultra Seamless E482556 Gray L), Walmart (no listing; search auto-filtered to pickup with zero results), Target (no Uniqlo listing), eBay/Poshmark (used/resale). Google Shopping new-condition hits were Uniqlo only.",
-      "successor_announced": null,
-      "successor_shipped": null
-    },
     "needs_stores": false,
     "owner": "alexeynesteruk",
     "reviews": {
