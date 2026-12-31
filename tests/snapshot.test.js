@@ -4,11 +4,35 @@ import { readFileSync, readdirSync } from "node:fs";
 import { isPrice, webURL } from "../ui.js";
 
 function read(file) {
-  const raw = readFileSync("data/" + file, "utf8");
-  assert.ok(!/vault:\/\/|"(?:evidence|vault_note|lifecycle|invoice)"\s*:|\b\d{3}-\d{7}-\d{7}\b/i.test(raw),
-    "Check for private fields in " + file);
-  return JSON.parse(raw);
+  return parsePublic(readFileSync("data/" + file, "utf8"), file);
 }
+
+function parsePublic(raw, file) {
+  const message = "Check for private fields in " + file;
+  const privateField = /"(?:evidence|vault_note|lifecycle|invoice|notify_buy|notes|purchase_notes|order_id|order_number)"\s*:/i;
+  const privateValue = /(?:vault|obsidian):\/\/|\b\d{3}-\d{7}-\d{7}\b/i;
+  // Check the published bytes as well as decoded JSON. Escapes can obscure
+  // names and values, while parsing alone can discard duplicate keys.
+  const check = (text) => assert.ok(!privateField.test(text) && !privateValue.test(text), message);
+  check(raw);
+  const data = JSON.parse(raw);
+  check(JSON.stringify(data));
+  return data;
+}
+
+test("public snapshots reject private fields and escaped values without printing them", () => {
+  for (const sample of [
+    '{"item":{"bought":{"notes":"private purchase"}}}',
+    '{"items":[{"notify_buy":true}]}',
+    '{"item":{"bought":{"order_id":"private order"}}}',
+    '{"source":"vault://private","source":"public"}',
+    '{"history":[{"evid\\u0065nce":"private evidence"}]}',
+    '{"source":"vault:\\/\\/private"}',
+    '{"description":"123-1234567-123456\\u0037"}',
+  ]) {
+    assert.throws(() => parsePublic(sample, "fixture.json"), { message: "Check for private fields in fixture.json" });
+  }
+});
 
 test("published index and item files agree, with valid history, prices and public links", () => {
   const index = read("index.json");
