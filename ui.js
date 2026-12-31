@@ -57,18 +57,46 @@ export function observationDate(row) {
   return dateLabel(row.time, row.kind === "live" ? "time" : row.date_precision);
 }
 
+const FRESH_FOR = 36 * 60 * 60 * 1000;
+
 export function isFresh(timestamp, now) {
   const age = now - Date.parse(timestamp);
-  return age >= 0 && age <= 36 * 60 * 60 * 1000;
+  return age >= 0 && age <= FRESH_FOR;
 }
 
-export function verdictBadge(verdict, fresh) {
+// Update in place so expiry never resets focus, filters or the chart. A check
+// is still current at exactly 36 hours, and expires one millisecond later.
+function onExpiry(timestamps, signal, now, expire) {
+  if (!timestamps.every((ts) => isFresh(ts, now))) return expire();
+  const deadline = Math.min(...timestamps.map(Date.parse)) + FRESH_FOR + 1;
+  const timer = setTimeout(finish, deadline - now);
+  // A suspended tab can miss its timer while the wall clock keeps moving.
+  function checkClock() {
+    if (Date.now() >= deadline) finish();
+  }
+  function finish() {
+    clearTimeout(timer);
+    document.removeEventListener("visibilitychange", checkClock);
+    signal.removeEventListener("abort", finish);
+    if (!signal.aborted) expire();
+  }
+  document.addEventListener("visibilitychange", checkClock);
+  signal.addEventListener("abort", finish, { once: true });
+}
+
+export function verdictBadge(verdict, timestamps, signal, now = Date.now()) {
   if (!["BUY", "WATCH", "WAIT"].includes(verdict)) return null;
-  const color = fresh ? verdict : "past";
-  return el("span", { class: "badge " + color }, fresh ? verdict : "Past " + verdict);
+  const badge = el("span", { class: "badge " + verdict }, verdict);
+  onExpiry(timestamps, signal, now, () => {
+    badge.className = "badge past";
+    badge.textContent = "Past " + verdict;
+  });
+  return badge;
 }
 
-export function oldSnapshot() {
-  return el("p", { class: "notice" },
+export function snapshotNotice(timestamp, signal, now = Date.now()) {
+  const notice = el("p", { class: "notice", hidden: true },
     "This snapshot is over 36 hours old. Prices and recommendations may have changed.");
+  onExpiry([timestamp], signal, now, () => { notice.hidden = false; });
+  return notice;
 }

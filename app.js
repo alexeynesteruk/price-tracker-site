@@ -1,19 +1,18 @@
 import { renderItem } from "./item.js";
-import { button, dateLabel, el, isFresh, isPrice, oldSnapshot, usd, verdictBadge } from "./ui.js";
+import { button, dateLabel, el, isPrice, snapshotNotice, usd, verdictBadge } from "./ui.js";
 
 const STATES = ["active", "bought", "paused"];
 const ID = /^[a-z0-9-]+$/;
 const titleCase = (text) => text[0].toUpperCase() + text.slice(1);
 
-function card(item, generated, now) {
+function card(item, generated, signal) {
   const paid = item.state === "bought" && item.bought;
   const active = item.state === "active";
-  const fresh = isFresh(generated, now) && isFresh(item.last_checked, now);
   const offer = paid || item.best_now;
   const meta = paid ? dateLabel(paid.date) : item.last_checked ? "Checked " + dateLabel(item.last_checked) : "No live checks";
   return el("a", { class: "card", href: "#/items/" + item.id },
     el("div", { class: "row muted" },
-      active ? verdictBadge(item.verdict, fresh) : el("span", { class: "state" }, item.state),
+      active ? verdictBadge(item.verdict, [generated, item.last_checked], signal) : el("span", { class: "state" }, item.state),
       active && item.confidence && item.confidence + " confidence"),
     el("h2", {}, item.title),
     el("div", { class: "price" }, isPrice(offer?.price_usd) ?
@@ -22,7 +21,7 @@ function card(item, generated, now) {
     el("div", { class: "row spread muted" }, el("span", {}, meta), el("span", {}, item.owner)));
 }
 
-function renderList({ items, generated }, remember, now = Date.now()) {
+function renderList({ items, generated }, remember, signal) {
   const params = new URLSearchParams(location.hash.split("?")[1]);
   const owners = [...new Set(items.map((i) => i.owner))].sort();
   let state = STATES.includes(params.get("state")) ? params.get("state") : "active";
@@ -32,6 +31,8 @@ function renderList({ items, generated }, remember, now = Date.now()) {
     owners.map((name) => el("option", { value: name }, name)));
   if (owners.includes(params.get("owner"))) owner.value = params.get("owner");
   const grid = el("div", { class: "grid" });
+  // Reuse each card and its expiry timer across filter changes.
+  const cards = new Map(items.map((item) => [item, card(item, generated, signal)]));
   const count = el("span", { class: "sr-only", role: "status" });
   const tabs = el("div", { class: "segments", role: "group", "aria-label": "Item status" },
     STATES.map((name) => button("", () => { state = name; update(); }, { "data-tab": name })));
@@ -47,7 +48,7 @@ function renderList({ items, generated }, remember, now = Date.now()) {
       tab.textContent = titleCase(name) + " (" + matches.filter((i) => i.state === name).length + ")";
     }
     count.textContent = visible.length + " " + state + " items";
-    grid.replaceChildren(...visible.map((i) => card(i, generated, now)));
+    grid.replaceChildren(...visible.map((item) => cards.get(item)));
     if (!visible.length) {
       grid.append(el("p", { class: "empty" }, query || owner.value ? "No items match these filters." : "No " + state + " items."));
     }
@@ -64,7 +65,7 @@ function renderList({ items, generated }, remember, now = Date.now()) {
   update();
   return el("div", {}, el("h1", {}, "Tracked items"),
     el("div", { class: "row toolbar" }, tabs, owners.length > 1 && owner, search, count),
-    !isFresh(generated, now) && oldSnapshot(), grid);
+    snapshotNotice(generated, signal), grid);
 }
 
 function validItem(item) {
@@ -110,7 +111,7 @@ export async function route() {
     const stamp = id ? page.verdict?.ts : page.generated;
     if (stamp) updated.textContent = "Updated " + dateLabel(stamp, "time");
     if (id) document.title = page.item.title + " · Price Tracker";
-    app.replaceChildren(id ? renderItem(page, back, signal) : renderList(page, (hash) => { back = hash; }));
+    app.replaceChildren(id ? renderItem(page, back, signal) : renderList(page, (hash) => { back = hash; }, signal));
   } catch (error) {
     if (signal.aborted) return;
     console.error("Unable to load price data", error);

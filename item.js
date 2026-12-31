@@ -1,5 +1,5 @@
 import { observations, priceHistory, yearLow } from "./history.js";
-import { dateLabel, el, external, isFresh, oldSnapshot, table, usd, verdictBadge } from "./ui.js";
+import { dateLabel, el, external, snapshotNotice, table, usd, verdictBadge } from "./ui.js";
 
 const ISSUES = "https://github.com/alexeynesteruk/price-tracker-data/issues/";
 
@@ -80,7 +80,6 @@ export function renderItem(page, back, signal, now = Date.now()) {
   const store = item.stores.find((s) => s.key === best?.store);
   const last = rows.findLast((r) => r.kind === "live");
   const checked = best ? rows.findLast((r) => r.kind === "live" && r.store === best.store && !r.suspect) : last;
-  const fresh = isFresh(v?.ts, now) && isFresh(checked?.ts, now);
   const issue = Number.isSafeInteger(item.issue) && item.issue > 0 &&
     external(ISSUES + item.issue, "Issue #" + item.issue);
   const actions = active
@@ -94,10 +93,10 @@ export function renderItem(page, back, signal, now = Date.now()) {
     el("div", { class: "row meta muted" },
       el("span", { class: "state" }, item.state), el("span", {}, item.owner), el("span", {}, item.category), issue,
       last && "Last checked " + dateLabel(last.time, "time")),
-    active && v?.ts && !isFresh(v.ts, now) && oldSnapshot(),
+    active && v?.ts && snapshotNotice(v.ts, signal, now),
     priceSummary(item, v, yearLow(rows, now)),
     active && (v ? el("div", { class: "assessment" },
-      el("div", { class: "row" }, verdictBadge(v.verdict, fresh), v.rule,
+      el("div", { class: "row" }, verdictBadge(v.verdict, [v.ts, checked?.ts], signal, now), v.rule,
         v.confidence && el("span", { class: "muted" }, v.confidence + " confidence")),
       v.reason && el("details", {}, el("summary", {}, "Assessment from " + dateLabel(v.ts)),
         el("p", {}, v.reason))) : el("p", { class: "muted" }, "No verdict yet.")),

@@ -35,6 +35,7 @@ async function visit(hash) {
   await route();
   await tick();
 }
+test.after(() => visit("#/invalid"));
 const example = (id = index.items[0].id) => read("data/items/" + id + ".json");
 
 test("every published item renders at its own URL and navigation releases the previous chart", async () => {
@@ -78,6 +79,54 @@ test("status, owner and search survive a round trip, without changing the canoni
     assert.equal($(".card h2").textContent, "Blue mug");
     assert.equal($("[data-tab=paused]").getAttribute("aria-pressed"), "true");
   } finally { globalThis.fetch = fetchFile; }
+});
+
+test("an open list expires checks and the snapshot independently without losing filters or focus", async (t) => {
+  t.mock.timers.enable({ apis: ["Date", "setTimeout"], now });
+  const item = { id: "mug", title: "Blue mug", owner: "Sam", state: "active", verdict: "BUY",
+    last_checked: new Date(now - 3600000).toISOString(), best_now: { store: "shop", price_usd: 9 } };
+  t.mock.method(globalThis, "fetch", async () => respond({ generated: index.generated, items: [item] }));
+  await visit("#/?q=mug");
+  const link = $(".card");
+  link.focus();
+  t.mock.timers.tick(35 * 3600000);
+  assert.equal($(".badge").textContent, "BUY");
+  t.mock.timers.tick(1);
+  assert.equal($(".badge").textContent, "Past BUY");
+  assert.equal($(".BUY, .notice:not([hidden])"), null);
+  assert.equal(document.activeElement, link);
+  t.mock.timers.tick(3600000);
+  assert.ok($(".notice:not([hidden])"));
+  $("input").dispatchEvent(new window.Event("input"));
+  assert.equal($(".badge").textContent, "Past BUY");
+  assert.equal(location.hash, "#/?q=mug");
+});
+
+test("an open item ages in place and navigation cancels pending updates", (t) => {
+  t.mock.timers.enable({ apis: ["Date", "setTimeout"], now });
+  const page = { item: { id: "mug", title: "Mug", state: "active", stores: [] },
+    history: [{ kind: "live", ts: index.generated, store: "shop", in_stock: false }],
+    verdict: { ts: index.generated, verdict: "WAIT" } };
+  const controller = new AbortController();
+  const previous = renderItem(page, "#/", controller.signal);
+  controller.abort();
+  const view = renderItem(page, "#/", new AbortController().signal);
+  t.mock.timers.tick(36 * 3600000 + 1);
+  assert.equal(view.querySelector(".badge").textContent, "Past WAIT");
+  assert.ok(view.querySelector(".notice:not([hidden])"));
+  assert.equal(previous.querySelector(".badge").textContent, "WAIT");
+});
+
+test("a suspended page catches up when the tab becomes visible before its timer runs", async (t) => {
+  t.mock.timers.enable({ apis: ["Date", "setTimeout"], now });
+  const item = { id: "test", title: "Test", owner: "Sam", state: "active", verdict: "WATCH",
+    last_checked: index.generated };
+  t.mock.method(globalThis, "fetch", async () => respond({ generated: index.generated, items: [item] }));
+  await visit("#/");
+  t.mock.timers.setTime(now + 37 * 3600000);
+  document.dispatchEvent(new window.Event("visibilitychange"));
+  assert.equal($(".badge").textContent, "Past WATCH");
+  assert.ok($(".notice:not([hidden])"));
 });
 
 test("a late response cannot replace a newer page even if fetch ignores cancellation", async () => {
@@ -137,19 +186,45 @@ test("untrusted content stays text and a bad review link never disrupts store or
   assert.equal(new URL(view.querySelector(".resume").href).searchParams.get("store"), "test");
 });
 
+test("a blocked store's previous price stays separate from the best offer and Bought form", () => {
+  const page = {
+    item: { id: "mug", title: "Mug", state: "active", stores: [
+      { key: "amazon", name: "Amazon", status: "blocked", active: true, currency: "USD" },
+      { key: "shop", name: "Market", status: "ok", active: true, currency: "CAD" },
+    ] },
+    history: [
+      { store: "amazon", ts: new Date(now - 48 * 3600000).toISOString(), kind: "live", in_stock: true, price_usd: 5 },
+      { store: "shop", ts: index.generated, kind: "live", in_stock: true, price_usd: 9 },
+    ],
+    verdict: { verdict: "BUY", ts: index.generated, best_now: { store: "shop", price_usd: 9 } },
+  };
+  const controller = new AbortController();
+  const view = renderItem(page, "#/", controller.signal, now);
+  controller.abort();
+  assert.equal(view.querySelector(".badge").textContent, "BUY");
+  assert.match(view.querySelector(".metric").textContent, /\$9\.00Market/);
+  assert.match(view.querySelector("tbody tr").textContent, /Amazon.*\$5\.00.*blocked/);
+  const bought = new URL(view.querySelector("a[href*='bought.yml']").href);
+  assert.equal(bought.searchParams.get("store"), "shop");
+  assert.equal(bought.searchParams.get("currency"), "CAD");
+});
+
 test("live status and stock are independent, with a dated warning for old snapshots", () => {
   const page = example();
   page.item.state = "active";
   page.item.stores = [{ name: "Market", key: "market", active: true, status: "ok", fails: 0 }];
   page.history = [{ ts: index.generated, store: "market", kind: "live", in_stock: false, price_usd: null }];
   page.verdict = { verdict: "WAIT", ts: index.generated };
-  const signal = new AbortController().signal;
+  const controller = new AbortController();
+  const { signal } = controller;
   const fresh = renderItem(page, "#/", signal, now);
+  assert.equal(fresh.querySelector(".notice:not([hidden])"), null);
   assert.match(fresh.querySelector("tbody").textContent, /Out of stock/);
   assert.equal(fresh.querySelector(".badge").textContent, "WAIT");
   const old = renderItem(page, "#/", signal, now + 37 * 3600000);
-  assert.ok(old.querySelector(".notice"));
+  assert.ok(old.querySelector(".notice:not([hidden])"));
   assert.equal(old.querySelector(".badge").textContent, "Past WAIT");
+  controller.abort();
 });
 
 test("period and store controls update both chart and table, including empty periods and chart failure", async () => {
