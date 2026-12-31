@@ -1,6 +1,6 @@
 # Price Tracker
 
-GitHub Pages serves this repository directly. The list reads `data/index.json` and each item reads `data/items/<id>.json`. All paths are relative so the site works under a project subdirectory. Tracking, purchase and resume actions open GitHub issue forms in `alexeynesteruk/price-tracker-data`.
+GitHub Pages publishes the repository root on pushes to `main`. The list reads `data/index.json` and each item reads `data/items/<id>.json`. All paths are relative so the site works under a project subdirectory. Tracking, purchase and resume actions open GitHub issue forms in `alexeynesteruk/price-tracker-data`.
 
 ## Local preview and checks
 
@@ -13,7 +13,7 @@ npm ci --ignore-scripts
 npm run check
 ```
 
-The checks compare the published Chart.js file and licenses with the installed packages, exercise navigation and charts, and check the public snapshot for inconsistent records and private fields. The GitHub Actions workflow runs the same checks on pushes and pull requests.
+The checks compare the published Chart.js file and licenses with the installed packages, exercise navigation and charts, and check the public snapshot for inconsistent records and private fields. Run them locally before pushing. The workflow runs on pushes and pull requests when GitHub Actions is enabled.
 
 Update dependencies with
 
@@ -42,6 +42,6 @@ The exporter defaults to the sibling site and accepts an explicit output directo
 ## Reading the data
 
 - Prices are in USD. The Bought form uses the selected store's currency.
-- The site marks assessments older than 36 hours as historical. A successful store check can record that an item was out of stock.
-- Live observations form stepped lines. Stock-outs and suspect observations break them. Imported historical observations are isolated points. Store buttons filter both the chart and its data table.
+- Assessments turn historical after 36 hours, even on an open page. Reload to fetch a newer snapshot. Publishing a site change alone does not refresh prices.
+- A successful store check can record a stock-out. Stock-outs and suspect observations break live price lines. Imported historical observations are isolated points. Store buttons filter both the chart and its data table. The time axis fits the visible prices.
 - The 12-month low includes recorded deals. The baseline floor comes from the exporter and excludes imported deal events and the latest 36 hours.
