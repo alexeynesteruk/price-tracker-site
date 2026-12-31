@@ -1,6 +1,6 @@
 import test from "node:test";
 import assert from "node:assert/strict";
-import { datasets, inPeriod, observations, yearLow } from "../history.js";
+import { chartConfig, datasets, inPeriod, observations, yearLow } from "../history.js";
 import { dateLabel, isFresh, observationDate, usd, webURL } from "../ui.js";
 
 const now = Date.parse("2026-12-03T00:00:00Z");
@@ -23,6 +23,18 @@ test("historical deals stay independent of a store's live history, including dup
   assert.deepEqual(live.data.map((d) => d.y), [72, null, 60, null, 65]);
   assert.equal(seed.borderColor, live.borderColor);
   assert.equal(source[0].price_usd, 60);
+});
+
+test("stores without a plotted price cannot stretch the time axis", () => {
+  const prices = [poll(200, 10), poll(197, 11)];
+  const colors = new Map([["shop", "#abc"]]);
+  const bounds = (rows) => {
+    const { min, max } = chartConfig(observations(rows, now), colors, [], false).options.scales.x;
+    return [min, max];
+  };
+  assert.deepEqual(bounds([
+    poll(300, null, { store: "empty" }), ...prices, poll(0, 9, { store: "empty", suspect: true }),
+  ]), bounds(prices));
 });
 
 test("periods and annual low exclude invalid, suspect, missing and future observations", () => {

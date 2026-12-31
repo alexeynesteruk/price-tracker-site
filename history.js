@@ -60,8 +60,9 @@ function guidesFor(verdict) {
 // Use real elapsed time, with UTC ticks. Date-only imports at midnight must
 // stay on the same calendar day in every time zone.
 function timeAxis(rows) {
-  const start = rows[0].time;
-  const end = rows.at(-1).time;
+  // Keep gaps in the datasets, but size the axis to the points we can draw.
+  const start = rows.find((row) => row.price !== null).time;
+  const end = rows.findLast((row) => row.price !== null).time;
   const span = end - start;
   const format = new Intl.DateTimeFormat("en-US", {
     timeZone: "UTC", month: "short", day: "numeric",
